@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human API | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css?v=20261008-helper-ios-switch-v1">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <a class="logo" href="index.html" aria-label="Human API homepage">
+            <img src="images/human-api-logo.png" alt="Human API — People Helping People">
+        </a>
+
+        <nav class="requester-sidebar-nav" data-mode-nav="requester" aria-label="Dashboard navigation">
+            <button class="nav-item active" type="button" onclick="dashboardNav('home')" aria-current="page">
+                🏠 <span>Dashboard</span>
+            </button>
+            <button class="nav-item" type="button" onclick="dashboardNav('messages')">
+                💬 <span>Messages</span>
+            </button>
+            <button class="nav-item" type="button" onclick="dashboardNav('wallet')">
+                💳 <span>Payments</span>
+            </button>
+            <button class="nav-item" type="button" onclick="dashboardNav('profile')">
+                👤 <span>My Profile</span>
+            </button>
+            <button class="nav-item" type="button" onclick="dashboardNav('settings')">
+                ⚙️ <span>Settings</span>
+            </button>
+            <button class="nav-item" type="button" onclick="dashboardNav('support')">
+                ? <span>Support</span>
+            </button>
+        </nav>
+
+        <nav class="helper-sidebar-nav" data-mode-nav="helper" aria-label="Helper dashboard navigation" hidden>
+            <button class="nav-item active" type="button" data-nav-page="home" onclick="dashboardNav('home')" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></button>
+            <button class="nav-item" type="button" data-nav-page="offers" onclick="dashboardNav('offers')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Available Tasks</span></button>
+            <button class="nav-item" type="button" data-nav-page="mytasks" onclick="dashboardNav('mytasks')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg><span>My Tasks</span></button>
+            <button class="nav-item" type="button" data-nav-page="wallet" onclick="dashboardNav('wallet')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h15a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13"/><path d="M16 12h5M16 12a2 2 0 1 0 0 4h5v-4Z"/></svg><span>Earnings</span></button>
+            <button class="nav-item" type="button" data-nav-page="messages" onclick="dashboardNav('messages')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4Z"/><path d="M8 10h8M8 13h5"/></svg><span>Messages</span></button>
+            <button class="nav-item" type="button" data-nav-page="profile" onclick="dashboardNav('profile')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+            <button class="nav-item" type="button" data-nav-page="settings" onclick="dashboardNav('settings')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg><span>Settings</span></button>
+            <button class="nav-item" type="button" data-nav-page="support" onclick="dashboardNav('support')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1 .8-1.6 1.2-1.6 2.6M12 17h.01"/></svg><span>Help &amp; Support</span></button>
+        </nav>
+
+        <div class="helper-sidebar-promo" data-mode-nav="helper" hidden>
+            <img src="images/choice-helper.png" alt="A Human API helper ready to deliver a task">
+            <strong>Helping People Makes a Better Community.</strong>
+        </div>
+
+        <!-- Temporary navigation controls for dashboard design work. -->
+        <div class="temporary-page-nav" role="group" aria-label="Temporary page navigation">
+            <button type="button" onclick="window.location.href='index.html'" aria-label="Go to home page">
+                <span aria-hidden="true">⌂</span><span class="temporary-page-nav-label">Home</span>
+            </button>
+            <button type="button" onclick="goToPreviousPage()" aria-label="Go to previous page">
+                <span aria-hidden="true">←</span><span class="temporary-page-nav-label">Previous</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="helper-topbar-greeting" data-mode-nav="helper" hidden>
+                <h1>Hello, <span id="helperWelcomeName">User</span> 👋</h1>
+                <p>Find tasks, help people nearby and earn money.</p>
+            </div>
+
+            <button class="location" id="locationButton" type="button" onclick="openLocationPicker()" aria-label="Choose or change your location">
+                <span class="location-pin" aria-hidden="true">📍</span>
+                <span id="locationLabel">Choose location</span>
+                <span class="location-chevron" aria-hidden="true">⌄</span>
+            </button>
+
+            <div class="search topbar-search">
+                <span aria-hidden="true">🔎</span>
+                <input
+                    id="taskSearch"
+                    type="search"
+                    placeholder="Search for help (e.g., parcel, medicine, shopping...)"
+                    aria-label="Search dashboard"
+                >
+                <button class="search-filter" type="button" onclick="openSearchFilters()" aria-label="Open search filters">⚙️</button>
+            </div>
+
+            <div class="user-area">
+
+                <button class="helper-ready-badge" type="button" data-mode-nav="helper" aria-pressed="true" aria-label="Availability: online. Click to go offline." hidden><span class="availability-switch" aria-hidden="true"><span class="switch-mark switch-mark-on">I</span><span class="switch-mark switch-mark-off">O</span><span class="switch-thumb"></span></span><span class="helper-online-label">Online</span></button>
+
+                <button class="bell" type="button" aria-label="Notifications">
+                    🔔
+                </button>
+
+                <div class="avatar" id="userAvatar" aria-hidden="true">U</div>
+
+                <div class="user-info">
+                    <strong id="userName">User</strong>
+                    <small>Human API member</small>
+                </div>
+
+                <span>⌄</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <!-- WELCOME HERO -->
+
+            <div class="hero">
+
+                <div class="hero-text">
+
+                    <p id="dashboardGreeting">Hello,</p>
+
+                    <h1 class="hero-helper-title">
+                        <span id="welcomeName">User</span>! 👋
+                    </h1>
+
+                    <h1 class="hero-requester-title">Need <span>Help?</span></h1>
+
+                    <span class="hero-helper-copy">Find tasks, help people nearby and earn money.</span>
+
+                    <span class="hero-requester-copy">Create a request and get help from trusted people near you.</span>
+
+                </div>
+
+                <img class="hero-avatar" src="images/human-api-people.png" alt="A Human API helper delivering a parcel to a community member">
+
+            </div>
+
+        <section class="content">
+            <section class="mode-view active" id="needHelpView" aria-label="I Need Help dashboard" data-mode-view="requester">
+                <div class="requester-dashboard-grid">
+                    <section class="panel requester-create-card">
+                        <div class="requester-card-heading">
+                            <span class="requester-heading-icon" aria-hidden="true">+</span>
+                            <div><h2>Create a Request</h2><p>Tell us what you need help with.</p></div>
+                            <button class="requester-location" type="button" onclick="openLocationPicker()" aria-label="Set or change request location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                <span><strong>Your Location</strong><small id="requesterLocationSummary">Choose location</small></span><b aria-hidden="true">⌄</b>
+                            </button>
+                        </div>
+                        <div class="categories requester-categories" aria-label="Request categories">
+                            <button class="request-type" type="button" data-request-category="Grocery Pickup" aria-pressed="false" onclick="selectCategory('Grocery Pickup')">
+                                <span class="request-type-art grocery-art" aria-hidden="true"></span>
+                                <span>Grocery Pickup</span><b aria-hidden="true">›</b>
+                            </button>
+                            <button class="request-type" type="button" data-request-category="Buy Medicines" aria-pressed="false" onclick="selectCategory('Buy Medicines')">
+                                <span class="request-type-art medicine-art" aria-hidden="true"></span>
+                                <span>Buy Medicines</span><b aria-hidden="true">›</b>
+                            </button>
+                            <button class="request-type" type="button" data-request-category="Send / Receive Parcels" aria-pressed="false" onclick="selectCategory('Send / Receive Parcels')">
+                                <span class="request-type-art parcel-art" aria-hidden="true"></span>
+                                <span>Send / Receive Parcels</span><b aria-hidden="true">›</b>
+                            </button>
+                            <button class="request-type" type="button" data-request-category="Other Small Tasks" aria-pressed="false" onclick="selectCategory('Other Small Tasks')">
+                                <span class="request-type-art small-task-art" aria-hidden="true"></span>
+                                <span>Other Small Tasks</span><b aria-hidden="true">›</b>
+                            </button>
+                        </div>
+                        <div class="request-description">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M9 12h7M9 16h7"/></svg>
+                            <input id="requestDescription" type="text" aria-label="Describe your help request" placeholder="Describe your request (e.g. Buy paracetamol, 1kg rice, etc.)" autocomplete="off">
+                            <button type="button" onclick="startHelpRequest()">＋</button>
+                        </div>
+                    </section>
+
+                    <section class="panel requester-nearby-card">
+                        <div class="requester-section-heading">
+                            <span class="requester-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4.5 4.5 0 0 0-9 0V20M11.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 4.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 3.8V20"/></svg></span>
+                            <div><h2>Nearby Helpers</h2><p>People near you who can help.</p></div>
+                            <button type="button" class="requester-view-all" onclick="dashboardNav('find-help')">View All <span aria-hidden="true">›</span></button>
+                        </div>
+                        <div class="nearby-helper-content">
+                            <div class="nearby-helper-empty"><span class="empty-helper-avatar" aria-hidden="true">＋</span><strong>No helpers nearby yet</strong><p>Set your location to discover helpers in your community.</p></div>
+                            <div class="requester-mini-map" role="group" aria-label="Nearby helper map preview">
+                                <span class="map-road map-road-one"></span><span class="map-road map-road-two"></span><span class="map-road map-road-three"></span><span class="map-road map-road-four"></span>
+                                <span class="requester-map-pin" aria-hidden="true">●</span>
+                                <span class="requester-map-label"><strong class="location-map-title">Your neighborhood</strong><small class="location-map-message">Choose a location to see nearby helpers.</small></span>
+                                <button class="requester-map-locate" type="button" onclick="openLocationPicker()" aria-label="Set map location">◎</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel requester-active-card">
+                        <div class="requester-section-heading">
+                            <span class="requester-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg></span>
+                            <div><h2>Active Requests</h2><p>Your current help requests.</p></div>
+                            <button type="button" class="requester-view-all" onclick="dashboardNav('mytasks')">View All <span aria-hidden="true">›</span></button>
+                        </div>
+                        <div class="requester-active-empty"><span class="empty-request-icon" aria-hidden="true">＋</span><strong>Your requests will appear here</strong><p>Create a request to follow updates from your helper.</p><button type="button" onclick="startHelpRequest()">Create a Request</button></div>
+                    </section>
+
+                    <section class="panel requester-tracking-card">
+                        <div class="requester-section-heading">
+                            <span class="requester-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6l5-2 6 2 5-2v12l-5 2-6-2-5 2Z"/><path d="m9 4v12M15 6v12"/><path d="m11 11 2 2 4-5"/></svg></span>
+                            <div><h2>Request Tracking</h2><p>Live tracking for your active request.</p></div>
+                        </div>
+                        <div class="tracking-empty">
+                            <div class="tracking-steps" aria-label="Request progress steps">
+                                <span><i></i><b>Helper accepted</b></span><span><i></i><b>Picked up items</b></span><span><i></i><b>On the way</b></span><span><i></i><b>Delivered</b></span>
+                            </div>
+                            <div class="tracking-map requester-mini-map" role="img" aria-label="Request route map preview">
+                                <span class="map-road map-road-one"></span><span class="map-road map-road-two"></span><span class="map-road map-road-three"></span><span class="map-road map-road-four"></span>
+                                <div class="tracking-map-message"><strong>No active request to track</strong><small>Live updates will appear here after a helper accepts your request.</small></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="mode-view" id="offerHelpView" aria-label="I Can Help dashboard" data-mode-view="helper" hidden>
+                <div class="helper-dashboard-layout">
+                    <div class="helper-main-column">
+                        <section class="helper-stat-grid" aria-label="Your helper activity">
+                            <article class="helper-stat-card available"><span class="helper-stat-icon" aria-hidden="true"><img class="helper-stat-art" src="assets/helper-stat-available.jpg" alt=""></span><div><strong>0</strong><span>Available Tasks</span></div><button type="button" onclick="browseHelpRequests()" aria-label="Browse available tasks">›</button></article>
+                            <article class="helper-stat-card completed"><span class="helper-stat-icon" aria-hidden="true"><img class="helper-stat-art" src="assets/helper-stat-completed.jpg" alt=""></span><div><strong>0</strong><span>Completed Today</span></div></article>
+                            <article class="helper-stat-card earnings"><span class="helper-stat-icon" aria-hidden="true"><img class="helper-stat-art" src="assets/helper-stat-earnings.jpg" alt=""></span><div><strong>₹0</strong><span>Today's Earnings</span></div></article>
+                            <article class="helper-stat-card rating"><span class="helper-stat-icon" aria-hidden="true"><img class="helper-stat-art" src="assets/helper-stat-rating.jpg" alt=""></span><div><strong>—</strong><span>Your Rating</span></div></article>
+                        </section>
+
+                        <div class="helper-work-grid mode-section">
+                            <section class="panel helper-tasks-panel" id="helperAvailableTasks">
+                                <div class="helper-panel-heading">
+                                    <div><h2>Available Tasks Near You</h2><p>Choose a nearby request that fits your day.</p></div>
+                                    <span class="helper-location-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="helperLocationSummary">Choose location</span></span>
+                                </div>
+                                <div class="helper-task-filters" role="group" aria-label="Filter available tasks">
+                                    <button type="button" class="selected">All</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1A2 2 0 0 0 9.2 17H18l2-8H6M10 21h.01M18 21h.01"/></svg>Grocery</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 11 11a4 4 0 0 1-6 6L3 10a4 4 0 0 1 6-6Z"/><path d="m7 12 6-6"/></svg>Medicine</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9"/></svg>Parcel</button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Other Tasks</button>
+                                </div>
+                                <div class="helper-task-empty"><span aria-hidden="true">⌕</span><strong>No tasks nearby yet</strong><p>New help requests will appear here when someone in your community posts one.</p><button type="button" onclick="openLocationPicker()">Set your location</button></div>
+                            </section>
+
+                            <div class="helper-map-earnings">
+                                <section class="panel helper-map-panel">
+                                    <div class="helper-panel-heading"><div><h2>Nearby on Map</h2><p>Explore requests around your location.</p></div><span class="map-status location-map-status">Location needed</span></div>
+                                    <div class="helper-map-placeholder" role="img" aria-label="Map preview for nearby tasks"><span class="map-road map-road-one"></span><span class="map-road map-road-two"></span><span class="map-road map-road-three"></span><span class="map-road map-road-four"></span><span class="helper-map-marker">●</span><span class="helper-map-message"><strong class="location-map-title">Your neighborhood starts here</strong><small class="location-map-message">Add a location to discover nearby help and requests.</small></span></div>
+                                </section>
+                                <section class="panel helper-earnings-panel">
+                                    <div class="helper-panel-heading"><div><h2>Today's Earnings</h2><p>See what your help has earned.</p></div><button type="button" onclick="dashboardNav('wallet')">View All ›</button></div>
+                                    <div class="helper-earnings-total"><strong>₹0</strong><span>No earnings yet</span><div class="helper-earnings-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                                    <div class="helper-earnings-line"><span>Completed Tasks</span><strong>0</strong><b>₹0</b></div>
+                                    <div class="helper-earnings-line"><span>Ongoing Tasks</span><strong>0</strong><b>₹0</b></div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="helper-right-column" aria-label="Helper task overview">
+                        <section class="panel helper-active-task-card">
+                            <div class="helper-panel-heading"><h2>Active Task</h2><button type="button" onclick="dashboardNav('mytasks')">View Details ›</button></div>
+                            <div class="helper-active-empty"><span aria-hidden="true">✓</span><strong>No active task</strong><p>Accept a nearby request and its live progress will appear here.</p></div>
+                            <div class="helper-task-progress" aria-label="Task progress steps"><span><i></i><b>Task accepted</b></span><span><i></i><b>Pick up items</b></span><span><i></i><b>On the way</b></span><span><i></i><b>Delivered</b></span></div>
+                            <button class="helper-view-tasks" type="button" onclick="browseHelpRequests()">Browse Available Tasks <span aria-hidden="true">→</span></button>
+                            <div class="helper-contact-actions"><button type="button" onclick="dashboardNav('messages')">Chat</button><button type="button" onclick="dashboardNav('support')">Help &amp; Support</button></div>
+                        </section>
+
+                        <section class="panel helper-summary-card">
+                            <div class="helper-panel-heading"><h2>Task Summary</h2><span>This Week</span></div>
+                            <div class="helper-summary-stats"><div><span class="summary-complete">✓</span><strong>0</strong><small>Completed</small></div><div><span class="summary-ongoing">◷</span><strong>0</strong><small>Ongoing</small></div><div><span class="summary-cancelled">×</span><strong>0</strong><small>Cancelled</small></div></div>
+                        </section>
+
+                        <section class="helper-tip-card"><span aria-hidden="true">✦</span><p><strong>Tip:</strong> Keep your location up to date to find more nearby requests.</p></section>
+                    </aside>
+                </div>
+            </section>
+
+            <div class="bottom-grid">
+                <section class="panel activity-panel">
+                    <div class="panel-header"><h2>Recent Activity</h2></div>
+                    <div class="empty-state"><span class="empty-state-icon" aria-hidden="true">✨</span><strong>Your activity will appear here</strong><p>Post a request or help someone to get started.</p></div>
+                </section>
+            </div>
+
+        </section>
+
+
+        <!-- ================= RIGHT PANEL ================= -->
+
+        <aside class="right-panel">
+
+            <div class="panel profile-summary" data-mode-panel="helper">
+                <div class="profile-summary-main">
+                    <div class="avatar profile-avatar" id="profileSummaryAvatar" aria-hidden="true">U</div>
+                    <div><strong id="profileSummaryName">User</strong><small>Human API member</small></div>
+                    <button type="button" class="profile-arrow" onclick="dashboardNav('profile')" aria-label="Open your profile">›</button>
+                </div>
+                <div class="profile-summary-stats">
+                    <div><strong>0</strong><span>Tasks done</span></div>
+                    <div><strong>—</strong><span>Rating</span></div>
+                    <div><strong>₹0</strong><span>Earned</span></div>
+                </div>
+            </div>
+
+
+            <!-- WALLET -->
+
+            <div class="panel" data-mode-panel="helper">
+
+                <div class="panel-header">
+                    <h2>💰 My Wallet</h2>
+                    <a onclick="wallet()">View All ›</a>
+                </div>
+
+                <div class="wallet-total">
+
+                    <div class="wallet-icon">
+                        💰
+                    </div>
+
+                    <div>
+                        <h1>₹0</h1>
+                        <p>No earnings yet</p>
+                    </div>
+
+                    <button type="button" disabled aria-disabled="true">Withdraw</button>
+
+                </div>
+
+                <div class="wallet-stats">
+
+                    <div>
+                        <strong>₹0</strong>
+                        <span>Available</span>
+                    </div>
+
+                    <div>
+                        <strong>₹0</strong>
+                        <span>Pending</span>
+                    </div>
+
+                    <div>
+                        <strong>₹0</strong>
+                        <span>Total Earned</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel profile-completion">
+                <div class="panel-header"><h2>Complete Your Profile</h2></div>
+                <div class="profile-completion-progress">
+                    <span>Profile completion</span>
+                    <strong id="profileCompletionValue">0%</strong>
+                </div>
+                <div class="profile-completion-track" id="profileCompletionProgress" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="profileCompletionBar"></span>
+                </div>
+                <p>Help your community get to know you.</p>
+                <button type="button" onclick="dashboardNav('profile')">Review profile details →</button>
+            </div>
+
+
+            <!-- IMPACT -->
+
+            <div class="panel" data-mode-panel="helper">
+
+                <div class="panel-header">
+                    <h2>🏆 Your Impact</h2>
+                    <a>View All ›</a>
+                </div>
+
+                <div class="impact">
+                    <div>❤️<strong>0</strong><span>People Helped</span></div>
+                    <div>✅<strong>0</strong><span>Tasks Completed</span></div>
+                    <div>⭐<strong>—</strong><span>User Rating</span></div>
+                    <div>👥<strong>0</strong><span>Repeat Users</span></div>
+                </div>
+
+            </div>
+
+
+            <!-- HELPERS -->
+
+            <div class="panel" data-mode-panel="requester">
+
+                <div class="panel-header">
+                    <h2>📍 Live Helpers Near You</h2>
+                    <a>View All ›</a>
+                </div>
+
+                <div class="helpers-list">
+                    <div class="empty-state">
+                        <span class="empty-state-icon" aria-hidden="true">📍</span>
+                        <strong>No helpers to show yet</strong>
+                        <p>Nearby helpers will appear here when they are available.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+</div>
+
+<dialog class="location-dialog" id="locationDialog" aria-labelledby="locationDialogTitle" aria-describedby="locationDialogDescription">
+    <form id="locationForm">
+        <div class="location-dialog-header">
+            <div class="location-dialog-icon" aria-hidden="true">📍</div>
+            <button type="button" class="dialog-close" onclick="closeLocationPicker()" aria-label="Close location picker">×</button>
+            <p class="eyebrow">YOUR COMMUNITY, YOUR CHOICE</p>
+            <h2 id="locationDialogTitle">Set your location</h2>
+            <p id="locationDialogDescription">Choose a state or Union Territory and enter your city or area.</p>
+        </div>
+        <label for="locationStateSearch">Find your state or Union Territory</label>
+        <input id="locationStateSearch" type="search" placeholder="Search states and Union Territories..." autocomplete="off" aria-controls="locationStateList">
+        <input id="locationState" name="state" type="hidden">
+        <div id="selectedLocationState" class="selected-location-state">No state selected yet</div>
+        <div id="locationStateError" class="location-state-error" role="status" hidden>Please select a state or Union Territory.</div>
+        <div id="locationStateList" class="location-state-list" role="listbox" aria-label="Indian states and Union Territories"></div>
+        <label for="locationCity">City, town, or area</label>
+        <input id="locationCity" name="city" type="text" maxlength="80" placeholder="For example, Tirunelveli" autocomplete="address-level2" required>
+        <p class="location-privacy-note">Your selected area is used to personalize this dashboard. You can change it any time.</p>
+        <div class="location-dialog-actions">
+            <button type="button" class="location-cancel" onclick="closeLocationPicker()">Cancel</button>
+            <button type="submit" class="location-save">Save Location</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="dashboard.js?v=20261008-helper-online-toggle-v1"></script>
+
+</body>
+</html>
